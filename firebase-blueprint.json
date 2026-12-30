@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil, meta, sequência, conquistas e progresso resumido da pessoa usuária no YuEstuda.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "goal": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dailyMinutes": { "type": "integer" },
+        "dailyQuestionsGoal": { "type": "integer" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 32 },
+        "completedNodeIds": { "type": "array" },
+        "achievementIds": { "type": "array" },
+        "todayDate": { "type": "string", "maxLength": 32 },
+        "todayAnswered": { "type": "integer" },
+        "todayCorrect": { "type": "integer" },
+        "totalAnswered": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "lessonsCompleted": { "type": "integer" },
+        "reviewsCompletedToday": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "goal",
+        "dailyMinutes",
+        "dailyQuestionsGoal",
+        "theme",
+        "notificationsEnabled",
+        "xp",
+        "streak",
+        "longestStreak",
+        "lastStudyDate",
+        "completedNodeIds",
+        "achievementIds",
+        "todayDate",
+        "todayAnswered",
+        "todayCorrect",
+        "totalAnswered",
+        "totalCorrect",
+        "lessonsCompleted",
+        "reviewsCompletedToday",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionRecord": {
+      "title": "QuestionRecord",
+      "description": "Registro de repetição espaçada e estatísticas de uma questão respondida.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "materia": { "type": "string", "maxLength": 80 },
+        "assunto": { "type": "string", "maxLength": 120 },
+        "nivelRevisao": { "type": "integer" },
+        "tentativas": { "type": "integer" },
+        "acertos": { "type": "integer" },
+        "erros": { "type": "integer" },
+        "ultimaResposta": { "type": "string", "maxLength": 48 },
+        "proximaRevisao": { "type": "string", "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "questionId",
+        "materia",
+        "assunto",
+        "nivelRevisao",
+        "tentativas",
+        "acertos",
+        "erros",
+        "ultimaResposta",
+        "proximaRevisao",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ImportedExam": {
+      "title": "ImportedExam",
+      "description": "Metadados de uma prova oficial em PDF importada pela pessoa.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "nomeArquivo": { "type": "string", "maxLength": 200 },
+        "banca": { "type": "string", "maxLength": 80 },
+        "orgao": { "type": "string", "maxLength": 120 },
+        "ano": { "type": "integer" },
+        "urlOficial": { "type": "string", "maxLength": 500 },
+        "questionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "examId",
+        "nomeArquivo",
+        "banca",
+        "orgao",
+        "ano",
+        "urlOficial",
+        "questionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ImportedQuestion": {
+      "title": "ImportedQuestion",
+      "description": "Questão real extraída e conferida de um PDF oficial importado.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "origem": { "type": "string", "maxLength": 120 },
+        "banca": { "type": "string", "maxLength": 80 },
+        "ano": { "type": "integer" },
+        "cargo": { "type": "string", "maxLength": 120 },
+        "materia": { "type": "string", "maxLength": 80 },
+        "assunto": { "type": "string", "maxLength": 120 },
+        "tipo": { "type": "string", "enum": ["multipla", "certo_errado"] },
+        "textoApoio": { "type": "string", "maxLength": 4000 },
+        "enunciado": { "type": "string", "maxLength": 3000 },
+        "alternativas": { "type": "array" },
+        "respostaCorreta": { "type": "integer" },
+        "explicacao": { "type": "string", "maxLength": 1200 },
+        "oficial": { "type": "boolean" },
+        "fonte": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "questionId",
+        "examId",
+        "origem",
+        "banca",
+        "ano",
+        "cargo",
+        "materia",
+        "assunto",
+        "tipo",
+        "textoApoio",
+        "enunciado",
+        "alternativas",
+        "respostaCorreta",
+        "explicacao",
+        "oficial",
+        "fonte",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MockResult": {
+      "title": "MockResult",
+      "description": "Resumo de simulado concluído pela pessoa.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "goal": { "type": "string", "maxLength": 64 },
+        "total": { "type": "integer" },
+        "correct": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "goal", "total", "correct", "durationSeconds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Perfil privado, configurações e progresso resumido da pessoa usuária."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "QuestionRecord" },
+      "description": "Registros de repetição espaçada por questão."
+    },
+    "/users/{userId}/importedExams/{examId}": {
+      "schema": { "$ref": "ImportedExam" },
+      "description": "Metadados de provas em PDF importadas."
+    },
+    "/users/{userId}/importedQuestions/{questionId}": {
+      "schema": { "$ref": "ImportedQuestion" },
+      "description": "Questões extraídas e conferidas das provas importadas."
+    },
+    "/users/{userId}/mockHistory/{mockId}": {
+      "schema": { "$ref": "MockResult" },
+      "description": "Histórico resumido de simulados."
+    }
+  }
+}

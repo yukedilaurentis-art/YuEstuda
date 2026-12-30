@@ -1,0 +1,6 @@
+{
+  "name": "YuEstuda",
+  "description": "Aplicativo gratuito de estudo para concursos e ENEM em formato de trilha, com questões reais, repetição espaçada, simulados e importação de provas em PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

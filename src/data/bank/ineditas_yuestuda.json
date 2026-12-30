@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.0",
+  "banco": "YuEstuda Inéditas",
+  "nota": "Todas as questões deste arquivo são criações originais marcadas explicitamente como inéditas (oficial: false). Novas provas oficiais conferidas podem ser adicionadas em arquivos JSON dentro de src/data/bank/.",
+  "questions": [
+    {
+      "id": "inedita-pt-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Língua Portuguesa",
+      "assunto": "Sintaxe e Pontuação",
+      "tipo": "multipla",
+      "enunciado": "Assinale a alternativa em que o emprego da vírgula está de acordo com a norma-padrão.",
+      "alternativas": [
+        "O edital do concurso, foi publicado no diário oficial desta manhã.",
+        "Os candidatos solicitaram, a revisão do gabarito preliminar.",
+        "Após o encerramento das inscrições, a banca divulgou o cronograma.",
+        "A reunião extraordinária, aconteceu no auditório principal.",
+        "Todos os aprovados, deverão apresentar os documentos até sexta-feira."
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "O adjunto adverbial deslocado para o início da frase ('Após o encerramento das inscrições') deve ser separado por vírgula. Não se separa sujeito de verbo nem verbo de objeto direto.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-pt-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Língua Portuguesa",
+      "assunto": "Verbos e Concordância",
+      "tipo": "multipla",
+      "enunciado": "Marque a opção que respeita a concordância verbal na norma-padrão.",
+      "alternativas": [
+        "Fazem três meses que o projeto foi concluído.",
+        "Houveram muitas dúvidas durante a apresentação.",
+        "Deve haver soluções viáveis para o problema.",
+        "Existem um novo prazo para envio das propostas.",
+        "Podem haver atrasos na entrega dos relatórios."
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "O verbo 'haver' com sentido de existir é impessoal e permanece no singular, inclusive quando forma locução com verbo auxiliar ('Deve haver').",
+      "oficial": false
+    },
+    {
+      "id": "inedita-pt-03",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Língua Portuguesa",
+      "assunto": "Interpretação de Texto",
+      "tipo": "multipla",
+      "textoApoio": "A digitalização dos serviços públicos ampliou o acesso da população a certidões e agendamentos. Contudo, a exclusão digital ainda impede que parte dos cidadãos usufrua plenamente dessa facilidade.",
+      "enunciado": "O conectivo 'Contudo', no segundo período, introduz ideia de:",
+      "alternativas": [
+        "Conclusão em relação ao período anterior.",
+        "Oposição ou ressalva ao que foi afirmado antes.",
+        "Causa direta da digitalização dos serviços.",
+        "Finalidade do acesso às certidões.",
+        "Explicação temporal do fenômeno descrito."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "'Contudo' é conjunção coordenativa adversativa e indica oposição ou contraste em relação ao enunciado anterior.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-pt-04",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Língua Portuguesa",
+      "assunto": "Sintaxe e Pontuação",
+      "tipo": "certo_errado",
+      "enunciado": "Na frase 'Os servidores entregaram os relatórios ontem', a inserção de uma vírgula entre 'servidores' e 'entregaram' mantém a correção gramatical.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 1,
+      "explicacao": "Não se utiliza vírgula entre o sujeito ('Os servidores') e o predicado ('entregaram os relatórios ontem').",
+      "oficial": false
+    },
+    {
+      "id": "inedita-pt-05",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Língua Portuguesa",
+      "assunto": "Verbos e Concordância",
+      "tipo": "multipla",
+      "enunciado": "Assinale a alternativa em que o emprego da crase está correto.",
+      "alternativas": [
+        "O servidor entregou o ofício à diretoria ainda ontem.",
+        "Todos começaram à revisar os documentos no prazo.",
+        "Os candidatos foram submetidos à um exame prático.",
+        "O atendimento será realizado de segunda à sexta-feira.",
+        "A equipe respondeu à todas as solicitações recebidas."
+      ],
+      "respostaCorreta": 0,
+      "explicacao": "Há crase em 'à diretoria' porque o verbo 'entregar' exige preposição 'a' e 'diretoria' é substantivo feminino determinado pelo artigo 'a'.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-rlm-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Raciocínio Lógico",
+      "assunto": "Proposições e Conectivos",
+      "tipo": "multipla",
+      "enunciado": "Qual é a negação lógica da proposição: 'Ana estuda e Bruno trabalha'?",
+      "alternativas": [
+        "Ana não estuda e Bruno não trabalha.",
+        "Ana não estuda ou Bruno não trabalha.",
+        "Se Ana não estuda, então Bruno não trabalha.",
+        "Ana estuda ou Bruno não trabalha.",
+        "Ana não estuda e Bruno trabalha."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "Pela lei de De Morgan, negar uma conjunção (A ∧ B) equivale a negar cada parte e trocar 'e' por 'ou': (¬A ∨ ¬B).",
+      "oficial": false
+    },
+    {
+      "id": "inedita-rlm-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Raciocínio Lógico",
+      "assunto": "Tabela-Verdade",
+      "tipo": "multipla",
+      "enunciado": "A proposição condicional 'Se P, então Q' (P → Q) é falsa apenas quando:",
+      "alternativas": [
+        "P é falsa e Q é falsa.",
+        "P é falsa e Q é verdadeira.",
+        "P é verdadeira e Q é falsa.",
+        "P é verdadeira e Q é verdadeira.",
+        "P e Q têm o mesmo valor lógico."
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "Na tabela-verdade, a condicional P → Q só resulta em falso quando o antecedente (P) é verdadeiro e o consequente (Q) é falso.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-rlm-03",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Raciocínio Lógico",
+      "assunto": "Porcentagem e Proporção",
+      "tipo": "multipla",
+      "enunciado": "Um produto custava R$ 200,00. Após um aumento de 10% e, em seguida, um desconto de 10% sobre o novo preço, o valor final passou a ser:",
+      "alternativas": [
+        "R$ 196,00",
+        "R$ 198,00",
+        "R$ 200,00",
+        "R$ 202,00",
+        "R$ 210,00"
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "Passo 1: 200 × 1,10 = 220. Passo 2: 220 × 0,90 = R$ 198,00. Desconto e aumento de mesmo percentual sobre bases diferentes não se anulam.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-rlm-04",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Raciocínio Lógico",
+      "assunto": "Proposições e Conectivos",
+      "tipo": "certo_errado",
+      "enunciado": "A equivalência lógica da condicional 'Se chove, então levo guarda-chuva' pode ser escrita como 'Se não levo guarda-chuva, então não chove'.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 0,
+      "explicacao": "A contrapositiva (¬Q → ¬P) é sempre logicamente equivalente à condicional original (P → Q).",
+      "oficial": false
+    },
+    {
+      "id": "inedita-rlm-05",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Raciocínio Lógico",
+      "assunto": "Porcentagem e Proporção",
+      "tipo": "multipla",
+      "enunciado": "Em uma equipe de 40 servidores, 14 trabalham no turno da manhã. Qual é o percentual correspondente a esses servidores?",
+      "alternativas": [
+        "28%",
+        "32%",
+        "35%",
+        "38%",
+        "40%"
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "Calculamos a razão 14 ÷ 40 = 0,35. Multiplicando por 100, obtemos 35%.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-mat-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Matemática",
+      "assunto": "Juros Simples e Compostos",
+      "tipo": "multipla",
+      "enunciado": "Um capital de R$ 1.000,00 aplicado a juros simples de 2% ao mês durante 5 meses gera qual valor de juros?",
+      "alternativas": [
+        "R$ 80,00",
+        "R$ 90,00",
+        "R$ 100,00",
+        "R$ 104,08",
+        "R$ 120,00"
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "Fórmula dos juros simples: J = C × i × t. Assim, J = 1.000 × 0,02 × 5 = R$ 100,00.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-mat-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Matemática",
+      "assunto": "Juros Simples e Compostos",
+      "tipo": "multipla",
+      "enunciado": "Uma aplicação de R$ 1.000,00 a juros compostos de 10% ao mês por 2 meses totaliza qual montante?",
+      "alternativas": [
+        "R$ 1.100,00",
+        "R$ 1.200,00",
+        "R$ 1.210,00",
+        "R$ 1.220,00",
+        "R$ 1.250,00"
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "M = C × (1 + i)^t. Logo, M = 1.000 × (1,1)² = 1.000 × 1,21 = R$ 1.210,00.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-mat-03",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Matemática",
+      "assunto": "Análise Combinatória",
+      "tipo": "multipla",
+      "enunciado": "De quantas maneiras distintas podemos organizar 4 livros diferentes lado a lado em uma estante?",
+      "alternativas": [
+        "12",
+        "16",
+        "20",
+        "24",
+        "32"
+      ],
+      "respostaCorreta": 3,
+      "explicacao": "Trata-se de uma permutação simples: 4! = 4 × 3 × 2 × 1 = 24 maneiras.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-mat-04",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Matemática",
+      "assunto": "Estatística Básica",
+      "tipo": "multipla",
+      "enunciado": "Qual é a média aritmética simples dos valores 6, 8, 10 e 12?",
+      "alternativas": [
+        "8",
+        "8,5",
+        "9",
+        "9,5",
+        "10"
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "Soma dos valores: 6 + 8 + 10 + 12 = 36. Dividindo por 4 elementos: 36 ÷ 4 = 9.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-inf-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Informática",
+      "assunto": "Segurança da Informação",
+      "tipo": "multipla",
+      "enunciado": "A técnica de engenharia social que usa mensagens falsas para enganar a vítima e obter senhas ou dados bancários chama-se:",
+      "alternativas": [
+        "Firewall",
+        "Phishing",
+        "Backup",
+        "Criptografia",
+        "Cookie"
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "Phishing utiliza mensagens fraudulentas (e-mail, SMS ou links falsos) para induzir o usuário a revelar credenciais ou informações sensíveis.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-inf-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Informática",
+      "assunto": "Redes e Navegadores",
+      "tipo": "multipla",
+      "enunciado": "O protocolo HTTPS diferencia-se do HTTP principalmente por:",
+      "alternativas": [
+        "Dispensar o uso de endereços IP.",
+        "Utilizar criptografia (TLS/SSL) para proteger os dados trafegados.",
+        "Permitir acesso apenas sem conexão à internet.",
+        "Bloquear automaticamente qualquer download de arquivo PDF.",
+        "Substituir o navegador por um servidor local."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "O HTTPS adiciona uma camada de segurança com criptografia TLS/SSL, garantindo confidencialidade e integridade na comunicação entre navegador e servidor.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-inf-03",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Informática",
+      "assunto": "Editores e Planilhas",
+      "tipo": "multipla",
+      "enunciado": "Em planilhas eletrônicas (como Excel e Calc), qual fórmula soma os valores de A1 até A10?",
+      "alternativas": [
+        "=SOMA(A1;A10)",
+        "=SOMA(A1:A10)",
+        "=MEDIA(A1:A10)",
+        "=CONT.NUM(A1:A10)",
+        "=SOMAR(A1-A10)"
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "O sinal de dois-pontos (:) indica intervalo contínuo (de A1 até A10). Ponto e vírgula (;) soma apenas as células citadas isoladamente.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-inf-04",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Informática",
+      "assunto": "Segurança da Informação",
+      "tipo": "certo_errado",
+      "enunciado": "A autenticação em dois fatores (2FA) aumenta a segurança porque exige dois elementos diferentes de verificação para acessar uma conta.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 0,
+      "explicacao": "O segundo fator (como código temporário ou biometria) dificulta o acesso indevido mesmo que a senha principal seja comprometida.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-cb-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Conhecimentos Bancários",
+      "assunto": "Sistema Financeiro Nacional",
+      "tipo": "multipla",
+      "enunciado": "No Sistema Financeiro Nacional, qual órgão é responsável por definir as diretrizes gerais e a meta de inflação?",
+      "alternativas": [
+        "Banco do Brasil",
+        "Conselho Monetário Nacional (CMN)",
+        "Comissão de Valores Mobiliários (CVM)",
+        "Caixa Econômica Federal",
+        "SUSEP"
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "O CMN é o órgão normativo máximo do SFN, responsável por formular diretrizes da política monetária e definir a meta para a inflação.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-cb-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Conhecimentos Bancários",
+      "assunto": "Política Monetária e Crédito",
+      "tipo": "multipla",
+      "enunciado": "Qual instrumento clássico de política monetária é usado pelo Banco Central para definir a taxa básica de juros da economia brasileira?",
+      "alternativas": [
+        "Taxa Selic",
+        "Imposto de Renda",
+        "FGTS",
+        "IPVA",
+        "Seguro-desemprego"
+      ],
+      "respostaCorreta": 0,
+      "explicacao": "A taxa Selic é a taxa básica de juros da economia, definida pelo Copom no âmbito do Banco Central para controlar a inflação.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-cb-03",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Conhecimentos Bancários",
+      "assunto": "Produtos e Serviços Bancários",
+      "tipo": "multipla",
+      "enunciado": "Qual é a principal característica do Pix no sistema de pagamentos brasileiro?",
+      "alternativas": [
+        "Funciona somente em dias úteis até as 17h.",
+        "Permite transferências instantâneas 24 horas por dia, todos os dias.",
+        "Exige envio de talonário físico pelo correio.",
+        "Só pode ser utilizado entre contas do mesmo banco.",
+        "Liquida os valores apenas após 3 dias úteis."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "Criado pelo Banco Central, o Pix realiza liquidação em poucos segundos, 24/7, inclusive em fins de semana e feriados.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-cb-04",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Conhecimentos Bancários",
+      "assunto": "Mercado Financeiro e Câmbio",
+      "tipo": "certo_errado",
+      "enunciado": "O Certificado de Depósito Bancário (CDB) é um título de renda fixa emitido por bancos para captação de recursos.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 0,
+      "explicacao": "Ao investir em um CDB, o cliente empresta dinheiro ao banco em troca de uma remuneração pactuada, com cobertura do FGC dentro dos limites vigentes.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-cb-05",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Conhecimentos Bancários",
+      "assunto": "Atendimento e Ética Bancária",
+      "tipo": "multipla",
+      "enunciado": "Um cliente relata que recebeu uma cobrança indevida em sua conta corrente. A postura ética adequada do atendente é:",
+      "alternativas": [
+        "Orientar o cliente a ignorar o valor caso seja baixo.",
+        "Encerrar o atendimento sem registrar protocolo.",
+        "Registrar a solicitação com protocolo, apurar os fatos com transparência e retornar no prazo informado.",
+        "Transferir o problema para outro banco sem justificativa.",
+        "Compartilhar os dados da conta com terceiros para verificação."
+      ],
+      "respostaCorreta": 2,
+      "explicacao": "O atendimento bancário ético exige respeito ao sigilo bancário, transparência, registro formal com protocolo e retorno objetivo ao cliente.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-dir-const-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Direito Constitucional",
+      "assunto": "Direitos Fundamentais",
+      "tipo": "certo_errado",
+      "enunciado": "De acordo com a Constituição Federal, a casa é asilo inviolável do indivíduo, mas a entrada sem consentimento do morador pode ocorrer em caso de flagrante delito ou desastre.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 0,
+      "explicacao": "A proteção do domicílio admite exceções em casos de flagrante delito, desastre, prestação de socorro ou, durante o dia, por determinação judicial.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-dir-adm-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Direito Administrativo",
+      "assunto": "Princípios Administrativos",
+      "tipo": "multipla",
+      "enunciado": "Qual conjunto apresenta os cinco princípios expressos da Administração Pública no caput do art. 37 da Constituição Federal?",
+      "alternativas": [
+        "Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.",
+        "Legalidade, Igualdade, Economia, Sigilo e Celeridade.",
+        "Hierarquia, Impessoalidade, Razoabilidade, Publicidade e Eficácia.",
+        "Moralidade, Autotutela, Proporcionalidade, Sigilo e Eficiência.",
+        "Legalidade, Supremacia, Moralidade, Publicidade e Continuidade."
+      ],
+      "respostaCorreta": 0,
+      "explicacao": "O mnemônico LIMPE resume os cinco princípios expressos no art. 37: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-prev-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Direito Previdenciário",
+      "assunto": "Seguridade Social",
+      "tipo": "multipla",
+      "enunciado": "A Seguridade Social no Brasil compreende um conjunto integrado de ações voltadas a quais três áreas?",
+      "alternativas": [
+        "Educação, Saúde e Segurança Pública.",
+        "Saúde, Previdência Social e Assistência Social.",
+        "Trabalho, Moradia e Previdência Social.",
+        "Assistência Social, Educação e Cultura.",
+        "Saúde, Transporte e Assistência Social."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "A Seguridade Social abrange saúde, previdência social e assistência social.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-atu-01",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Atualidades",
+      "assunto": "Sustentabilidade e Tecnologia",
+      "tipo": "multipla",
+      "enunciado": "O conceito de transição energética refere-se principalmente à:",
+      "alternativas": [
+        "Ampliação exclusiva do uso de combustíveis fósseis.",
+        "Substituição gradual de fontes poluentes por fontes renováveis e de menor emissão.",
+        "Eliminação completa da energia elétrica na indústria.",
+        "Redução do investimento em energia solar e eólica.",
+        "Proibição do transporte ferroviário."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "A transição energética busca migrar de matrizes intensivas em carbono (como carvão e petróleo) para fontes renováveis, como solar e eólica.",
+      "oficial": false
+    },
+    {
+      "id": "inedita-atu-02",
+      "origem": "Questão inédita YuEstuda",
+      "banca": "YuEstuda",
+      "ano": 2026,
+      "materia": "Atualidades",
+      "assunto": "Economia e Sociedade",
+      "tipo": "certo_errado",
+      "enunciado": "A inflação medida de forma contínua representa perda do poder de compra da moeda ao longo do tempo.",
+      "alternativas": ["Certo", "Errado"],
+      "respostaCorreta": 0,
+      "explicacao": "Quando o nível geral de preços sobe de forma persistente, a mesma quantia em dinheiro compra menos bens e serviços.",
+      "oficial": false
+    }
+  ]
+}

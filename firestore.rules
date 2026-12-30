@@ -1,0 +1,274 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidBoundedStringList(lst, maxLen) {
+      return lst is list && lst.size() <= maxLen && (lst.size() == 0 || lst[0] is string);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'goal', 'dailyMinutes', 'dailyQuestionsGoal',
+          'theme', 'notificationsEnabled', 'xp', 'streak', 'longestStreak',
+          'lastStudyDate', 'completedNodeIds', 'achievementIds',
+          'todayDate', 'todayAnswered', 'todayCorrect',
+          'totalAnswered', 'totalCorrect', 'lessonsCompleted',
+          'reviewsCompletedToday', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'goal', 'dailyMinutes', 'dailyQuestionsGoal',
+          'theme', 'notificationsEnabled', 'xp', 'streak', 'longestStreak',
+          'lastStudyDate', 'completedNodeIds', 'achievementIds',
+          'todayDate', 'todayAnswered', 'todayCorrect',
+          'totalAnswered', 'totalCorrect', 'lessonsCompleted',
+          'reviewsCompletedToday', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.goal is string && data.goal.size() >= 1 && data.goal.size() <= 64
+        && data.dailyMinutes is int && data.dailyMinutes >= 5 && data.dailyMinutes <= 360
+        && data.dailyQuestionsGoal is int && data.dailyQuestionsGoal >= 5 && data.dailyQuestionsGoal <= 200
+        && data.theme in ['dark', 'light']
+        && data.notificationsEnabled is bool
+        && data.xp is int && data.xp >= 0 && data.xp <= 10000000
+        && data.streak is int && data.streak >= 0 && data.streak <= 10000
+        && data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000
+        && data.lastStudyDate is string && data.lastStudyDate.size() <= 32
+        && isValidBoundedStringList(data.completedNodeIds, 500)
+        && isValidBoundedStringList(data.achievementIds, 100)
+        && data.todayDate is string && data.todayDate.size() <= 32
+        && data.todayAnswered is int && data.todayAnswered >= 0 && data.todayAnswered <= 10000
+        && data.todayCorrect is int && data.todayCorrect >= 0 && data.todayCorrect <= 10000
+        && data.totalAnswered is int && data.totalAnswered >= 0 && data.totalAnswered <= 1000000
+        && data.totalCorrect is int && data.totalCorrect >= 0 && data.totalCorrect <= 1000000
+        && data.lessonsCompleted is int && data.lessonsCompleted >= 0 && data.lessonsCompleted <= 100000
+        && data.reviewsCompletedToday is int && data.reviewsCompletedToday >= 0 && data.reviewsCompletedToday <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'questionId', 'materia', 'assunto', 'nivelRevisao',
+          'tentativas', 'acertos', 'erros', 'ultimaResposta', 'proximaRevisao',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'questionId', 'materia', 'assunto', 'nivelRevisao',
+          'tentativas', 'acertos', 'erros', 'ultimaResposta', 'proximaRevisao',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.questionId is string && data.questionId.size() >= 1 && data.questionId.size() <= 160
+        && data.materia is string && data.materia.size() <= 80
+        && data.assunto is string && data.assunto.size() <= 120
+        && data.nivelRevisao is int && data.nivelRevisao >= 0 && data.nivelRevisao <= 10
+        && data.tentativas is int && data.tentativas >= 0 && data.tentativas <= 100000
+        && data.acertos is int && data.acertos >= 0 && data.acertos <= 100000
+        && data.erros is int && data.erros >= 0 && data.erros <= 100000
+        && data.ultimaResposta is string && data.ultimaResposta.size() <= 48
+        && data.proximaRevisao is string && data.proximaRevisao.size() <= 48
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidImportedExam(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'examId', 'nomeArquivo', 'banca', 'orgao',
+          'ano', 'urlOficial', 'questionCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'examId', 'nomeArquivo', 'banca', 'orgao',
+          'ano', 'urlOficial', 'questionCount', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.examId is string && data.examId.size() >= 1 && data.examId.size() <= 128
+        && data.nomeArquivo is string && data.nomeArquivo.size() <= 200
+        && data.banca is string && data.banca.size() <= 80
+        && data.orgao is string && data.orgao.size() <= 120
+        && data.ano is int && data.ano >= 1990 && data.ano <= 2100
+        && data.urlOficial is string && data.urlOficial.size() <= 500
+        && data.questionCount is int && data.questionCount >= 0 && data.questionCount <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidImportedQuestion(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'questionId', 'examId', 'origem', 'banca', 'ano',
+          'cargo', 'materia', 'assunto', 'tipo', 'textoApoio', 'enunciado',
+          'alternativas', 'respostaCorreta', 'explicacao', 'oficial', 'fonte',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'questionId', 'examId', 'origem', 'banca', 'ano',
+          'cargo', 'materia', 'assunto', 'tipo', 'textoApoio', 'enunciado',
+          'alternativas', 'respostaCorreta', 'explicacao', 'oficial', 'fonte',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.questionId is string && data.questionId.size() >= 1 && data.questionId.size() <= 160
+        && data.examId is string && data.examId.size() <= 128
+        && data.origem is string && data.origem.size() <= 120
+        && data.banca is string && data.banca.size() <= 80
+        && data.ano is int && data.ano >= 1990 && data.ano <= 2100
+        && data.cargo is string && data.cargo.size() <= 120
+        && data.materia is string && data.materia.size() <= 80
+        && data.assunto is string && data.assunto.size() <= 120
+        && data.tipo in ['multipla', 'certo_errado']
+        && data.textoApoio is string && data.textoApoio.size() <= 4000
+        && data.enunciado is string && data.enunciado.size() >= 1 && data.enunciado.size() <= 3000
+        && data.alternativas is list && data.alternativas.size() >= 2 && data.alternativas.size() <= 5 && data.alternativas[0] is string
+        && data.respostaCorreta is int && data.respostaCorreta >= 0 && data.respostaCorreta < data.alternativas.size()
+        && data.explicacao is string && data.explicacao.size() <= 1200
+        && data.oficial is bool
+        && data.fonte is string && data.fonte.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMockResult(data, userId) {
+      return data.keys().hasAll(['ownerId', 'goal', 'total', 'correct', 'durationSeconds', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'goal', 'total', 'correct', 'durationSeconds', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.goal is string && data.goal.size() <= 64
+        && data.total is int && data.total >= 1 && data.total <= 300
+        && data.correct is int && data.correct >= 0 && data.correct <= 300
+        && data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 86400
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'goal', 'dailyMinutes', 'dailyQuestionsGoal',
+          'theme', 'notificationsEnabled', 'xp', 'streak', 'longestStreak',
+          'lastStudyDate', 'completedNodeIds', 'achievementIds',
+          'todayDate', 'todayAnswered', 'todayCorrect',
+          'totalAnswered', 'totalCorrect', 'lessonsCompleted',
+          'reviewsCompletedToday', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /records/{recordId} {
+        allow get: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(recordId)
+          && isOwner(userId)
+          && isValidQuestionRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(recordId)
+          && isOwner(userId)
+          && isValidQuestionRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().questionId == existing().questionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'materia', 'assunto', 'nivelRevisao', 'tentativas', 'acertos',
+            'erros', 'ultimaResposta', 'proximaRevisao', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+      }
+
+      match /importedExams/{examId} {
+        allow get: if isValidId(userId) && isValidId(examId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(examId)
+          && isOwner(userId)
+          && isValidImportedExam(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(examId)
+          && isOwner(userId)
+          && isValidImportedExam(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().examId == existing().examId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'nomeArquivo', 'banca', 'orgao', 'ano', 'urlOficial', 'questionCount', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(examId) && isOwner(userId);
+      }
+
+      match /importedQuestions/{questionId} {
+        allow get: if isValidId(userId) && isValidId(questionId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(questionId)
+          && isOwner(userId)
+          && isValidImportedQuestion(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(questionId)
+          && isOwner(userId)
+          && isValidImportedQuestion(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().questionId == existing().questionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'examId', 'origem', 'banca', 'ano', 'cargo', 'materia', 'assunto',
+            'tipo', 'textoApoio', 'enunciado', 'alternativas', 'respostaCorreta',
+            'explicacao', 'oficial', 'fonte', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(questionId) && isOwner(userId);
+      }
+
+      match /mockHistory/{mockId} {
+        allow get: if isValidId(userId) && isValidId(mockId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(mockId)
+          && isOwner(userId)
+          && isValidMockResult(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(mockId) && isOwner(userId);
+      }
+    }
+  }
+}
